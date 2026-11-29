@@ -1,0 +1,29 @@
+{
+  "name": "musica-portfolio-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A cinematic one-page music portfolio — Next.js, Tailwind CSS, scroll storytelling and a piano you can play.",
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "assets": "node scripts/build-assets.mjs",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^15.5.29",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "19.0.2",
+    "@types/react-dom": "19.0.2",
+    "autoprefixer": "10.4.20",
+    "postcss": "8.4.49",
+    "sharp": "0.33.5",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.7.2"
+  },
+  "license": "MIT",
+  "author": "Estudio Aldán"
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="54" viewBox="0 0 1200 54" role="img" aria-label="Now playing: Caderno das mareas">
+  <defs>
+    <linearGradient id="linea" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6b8a" stop-opacity="0.8"/>
+      <stop offset="0.3" stop-color="#ffd76b" stop-opacity="0.8"/>
+      <stop offset="0.6" stop-color="#7ce8a4" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#6bc8ff" stop-opacity="0.2"/>
+    </linearGradient>
+    <clipPath id="escribe">
+      <rect x="0" y="0" width="0" height="54">
+        <animate attributeName="width" values="0;1080;1080;0" keyTimes="0;0.45;0.9;1" dur="13s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#escribe)">
+    <text x="0" y="24" font-family="Karla, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3.4" fill="#cc8b3d">NOW PLAYING</text>
+    <text x="0" y="48" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" fill="#ede7de">A minute of every track plays in the browser. The lights go down, the keys light up, nobody moves.</text>
+  </g>
+
+  <rect y="52" width="1200" height="2" rx="1" fill="url(#linea)"/>
+  <circle cx="6" cy="18" r="3.4" fill="#cc8b3d">
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+</svg>
