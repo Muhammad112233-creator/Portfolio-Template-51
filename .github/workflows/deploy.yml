@@ -1,0 +1,83 @@
+name: Deploy to GitHub Pages
+
+# Builds the static export and publishes it.
+# One-time setup in the repository: Settings → Pages → Source → GitHub Actions
+# (the workflow can switch that on by itself; see `enablement` below).
+#
+# The site is a static export, so a project site lives at
+# https://<user>.github.io/<repo>/ rather than at the root of a domain. The
+# build therefore needs a base path, and `actions/configure-pages` gives us the
+# right one for this repository: "" for a user site or a custom domain,
+# "/<repo>" for a project site. next.config.mjs reads NEXT_PUBLIC_BASE_PATH and
+# lib/asset.ts prefixes every file the page loads, so images, the wordmark and
+# the icons all resolve. Nothing to hard-code, nothing to edit by hand.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+      - '.gitignore'
+      - 'docs/**'
+  workflow_dispatch:
+
+# One deployment at a time; let a running one finish rather than cancel it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # Also reports the base path we have to build with.
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: npm run build
+
+      # Otherwise Pages hands the export to Jekyll, which drops _next/
+      - name: Keep Jekyll away
+        run: touch out/.nojekyll
+
+      - name: Upload the artefact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
